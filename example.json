@@ -1,0 +1,36 @@
+{
+  "settings": [
+    {
+      "freeSeats": 1,
+      "now": 90,
+      "bypass": 1
+    }
+  ],
+  "parties": [
+    {
+      "party": "Oak",
+      "size": 4,
+      "expires": 0
+    },
+    {
+      "party": "Pine",
+      "size": 2,
+      "expires": 0
+    },
+    {
+      "party": "Lake",
+      "size": 3,
+      "expires": 0
+    },
+    {
+      "party": "Mill",
+      "size": 2,
+      "expires": 90
+    },
+    {
+      "party": "Hill",
+      "size": 1,
+      "expires": 110
+    }
+  ]
+}

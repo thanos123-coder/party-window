@@ -1,0 +1,63 @@
+{
+  "title": "Hill reaches the expiry minute",
+  "note": "At minute 110, Mill and Hill together release three seats. With one seat already free, both policies offer all four to Oak and skip nobody.",
+  "input": {
+    "settings": [
+      {
+        "freeSeats": 1,
+        "now": 110,
+        "bypass": 1
+      }
+    ],
+    "parties": [
+      {
+        "party": "Oak",
+        "size": 4,
+        "expires": 0
+      },
+      {
+        "party": "Pine",
+        "size": 2,
+        "expires": 0
+      },
+      {
+        "party": "Lake",
+        "size": 3,
+        "expires": 0
+      },
+      {
+        "party": "Mill",
+        "size": 2,
+        "expires": 90
+      },
+      {
+        "party": "Hill",
+        "size": 1,
+        "expires": 110
+      }
+    ]
+  },
+  "table": "totals",
+  "expected": [
+    {
+      "policy": "Strict",
+      "freeSeats": 1,
+      "bypassPerOffer": 0,
+      "released": 3,
+      "held": 0,
+      "newOffers": 1,
+      "seatsOffered": 4,
+      "unused": 0
+    },
+    {
+      "policy": "Bounded",
+      "freeSeats": 1,
+      "bypassPerOffer": 1,
+      "released": 3,
+      "held": 0,
+      "newOffers": 1,
+      "seatsOffered": 4,
+      "unused": 0
+    }
+  ]
+}

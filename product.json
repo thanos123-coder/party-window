@@ -1,0 +1,33 @@
+{
+  "name": "Party Window",
+  "slug": "party-window",
+  "job": "Compare strict queue order with bounded bypass for event waitlists where parties need seats together.",
+  "category": "Community operations",
+  "color": "#275898",
+  "tint": "#e4effe",
+  "story": "At a community event you have three seats available. The first party needs four and the next needs two. Strict order leaves all three seats free. Allowing one bypass offers two seats while recording the skipped party.",
+  "tables": {
+    "settings": "One row with freeSeats as uncommitted seats, now as whole elapsed minutes and bypass as the most earlier waiting parties a new offer may pass.",
+    "parties": "Use one unique party alias per row in queue order. Enter size as positive whole seats and expires as the expiration minute of an existing offer. Use zero for ordinary waiting parties. Existing offers already reduce freeSeats."
+  },
+  "method": "Release seats held by offers expiring at or before now and remove those parties. Preserve live offers. Replay the remaining queue twice. Under strict order stop at the first party that cannot fit. In the alternate run choose the first fitting party among the next bypass plus one waiting parties. Remove each offered party and repeat until no allowed party fits.",
+  "handoff": "Use decisions to compare party outcomes, passes to identify every skipped group and totals for unused seats and offers. Advance now to the next expiry before rechecking.",
+  "limits": "Seats are counted together with no physical seating map. Repeated bypasses can disadvantage larger groups. The organizer approves the policy and contacts guests.",
+  "checks": "The example leaves one free seat after bypass. An offer for two expiring exactly now releases both seats once. A later expiry releases none.",
+  "pilot": "Replay a previous release window and compare groups skipped, unused seats and time to fill against the existing queue rule.",
+  "review": {
+    "change": "Added cumulative bypass counts for each waiting party through every future expiry, keeping the initial queue decision separate.",
+    "guide": "Filter passHistory by party to see when other offers passed it. Use cumulativePasses in firstOffers to compare the total under each policy.",
+    "test": "A five-seat party passed at minutes 4 and 10 receives its offer at minute 17. Its cumulative count is two while the initial decision records only one.",
+    "limit": "A pass is counted for every later party offered seats ahead of someone. A single expiry can therefore add several passes."
+  },
+  "upgrade": {
+    "table": "expiryTimeline",
+    "title": "Follow offers through later expiries",
+    "guide": "Read the timeline in order for each policy. Check firstOffers for when a waiting group receives its first offer. Remaining seats exclude any new commitments already made.",
+    "example": "At minute 110 strict order gives Oak four seats. Under bounded bypass Pine already holds two seats, leaving only two available and Oak still waiting.",
+    "change": "Added a chronological replay that groups simultaneous expiries and carries earlier offers forward.",
+    "limit": "The timeline assumes existing live offers lapse unclaimed and every new offer remains reserved. It cannot infer seat adjacency."
+  },
+  "tip": "The bypass limit applies to each offer. Check each party’s total bypass count before approving a queue where the same large group waits repeatedly."
+}
